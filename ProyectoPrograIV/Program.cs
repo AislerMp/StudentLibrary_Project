@@ -24,8 +24,11 @@ builder.Services.AddScoped<IPrestamoRepository, PrestamoRepository>();
 builder.Services.AddScoped<ILibrosXPrestamo, LibrosXPrestamoServicio>();
 builder.Services.AddScoped<ILibrosXPrestamoRepository, LibroxPrestamoRepository>();
 
-builder.Services.AddDbContext<MyDBContext>(options => 
-options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+//builder.Services.AddDbContext<MyDBContext>(options => 
+//options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddDbContext<MyDBContext>(options =>
+  options.UseInMemoryDatabase("PersonasDB"));
 
 var app = builder.Build();
 
